@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aisya Humaira Binti Azmi❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+h1 { font-size: 40px; }
+p { font-size: 20px; }
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #666;
+    color: white;
+    position: absolute;
+}
+
+/* floating hearts */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+    pointer-events: none; /* ✅ FIX: prevents blocking clicks */
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hii bebee ❤️</h1>
+    <p>I just wanted to say this out loud even though we both already feel it.</p>
+    <p>Being with you makes me feels something i cant really explain<p>
+    <p>I like you alot and you make everything better for me mow</p>
+    <h2>Will you be mine? 💌</h2>
+    <h2>And Can i be yours? 💌<h2>
+
+    <!-- ✅ FIXED BUTTON -->
+    <button class="yes" id="yesBtn">Yes ❤️</button>
+    <button class="no" id="noBtn">No 💔</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+// 🔥 YOUR FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "AIzaSyCdyEdSWGuRF_SVPCLCyGoE7Ca76rj3wcc",
+  authDomain: "confession-a4dcc.firebaseapp.com",
+  projectId: "confession-a4dcc",
+  storageBucket: "confession-a4dcc.firebasestorage.app",
+  messagingSenderId: "57009689641",
+  appId: "1:57009689641:web:332c37d1c052bd72ea7838"
+};
+
+// init firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// send answer
+async function sendAnswer(answer) {
+    try {
+        await addDoc(collection(db, "confessions"), {
+            answer: answer,
+            time: new Date()
+        });
+
+        document.body.innerHTML = `
+            <h1 style="margin-top:100px;">❤️ I love you BEBEEE❤️</h1>
+            <p>You just made me the happiest person 🥺</p>
+	    <div style="display: flex; justify-content: center; gap: 15px;">
+  <img src="img1.jpg" width="200">
+  <img src="img3.jpg" width="200">
+  <img src="img2.jpg" width="200">
+</div>
+        `;
+    } catch (err) {
+        alert("Error 😢 Check console");
+        console.error(err);
+    }
+}
+
+// ✅ FIX: event listener instead of onclick
+document.getElementById("yesBtn").addEventListener("click", () => {
+    sendAnswer("Yes");
+});
+
+// NO button runs away 😏
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
